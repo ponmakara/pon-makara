@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neko Sushi Diner: Cat Cafe Craze 🍣🐱</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for Cute Soft Look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Fredoka', 'Quicksand', sans-serif;
+      background-color: #ffffff;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Cute Custom Animations */
+    @keyframes bobble {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+    @keyframes tail-wag {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(15deg); }
+    }
+    @keyframes float-up-fade {
+      0% { transform: translateY(0) scale(0.9); opacity: 1; }
+      100% { transform: translateY(-60px) scale(1.1); opacity: 0; }
+    }
+    @keyframes shake-angry {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px) rotate(-1deg); }
+      40%, 80% { transform: translateX(5px) rotate(1deg); }
+    }
+    @keyframes roll-sushi {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.1) rotate(180deg); }
+      100% { transform: scale(1) rotate(360deg); }
+    }
+
+    .animate-bobble {
+      animation: bobble 3s ease-in-out infinite;
+    }
+    .animate-tail {
+      transform-origin: bottom left;
+      animation: tail-wag 0.8s ease-in-out infinite alternate;
+    }
+    .animate-shake {
+      animation: shake-angry 0.3s ease-in-out infinite;
+    }
+    .animate-roll {
+      animation: roll-sushi 0.4s ease-out;
+    }
+
+    /* Decorative Elements - Subtle Gray Dots on White */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image: radial-gradient(circle, #e5e5e5 1.5px, transparent 1.5px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between overflow-x-hidden p-3 md:p-6 text-[#4a3525] bg-grid-pattern">
+
+  <!-- TOP HEADER PANEL -->
+  <header class="w-full max-w-4xl bg-white/95 backdrop-blur-md rounded-3xl border-4 border-[#e9bfa6] p-4 flex flex-wrap gap-4 items-center justify-between shadow-lg z-10">
+    <div class="flex items-center gap-3">
+      <!-- Animated Sushi Logo -->
+      <div class="w-14 h-14 bg-[#ffccd5] rounded-2xl flex items-center justify-center border-4 border-[#ff4d6d] shadow-inner relative animate-bobble">
+        <svg class="w-10 h-10" viewBox="0 0 100 100">
+          <rect x="15" y="45" width="70" height="40" rx="15" fill="#f8f9fa" />
+          <path d="M15 45 Q50 30 85 45 L85 55 L15 55 Z" fill="#ff4d6d" />
+          <ellipse cx="50" cy="50" rx="25" ry="6" fill="#343a40" />
+          <circle cx="35" cy="40" r="4" fill="#ffccd5" opacity="0.8" />
+          <circle cx="65" cy="40" r="4" fill="#ffccd5" opacity="0.8" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-xl md:text-2xl font-black tracking-wide text-[#ff4d6d] flex items-center gap-2">
+          Neko Sushi Diner <span class="text-[11px] bg-[#ffe5ec] text-[#ff4d6d] border border-[#ffb3c1] px-2 py-0.5 rounded-full font-bold">Arcade Serving</span>
+        </h1>
+        <p class="text-xs font-semibold text-[#8a705e]">Feed the fuzzy, impatient sushi monster kittens! 🍣🐱</p>
+      </div>
+    </div>
+
+    <!-- Live Game Stats -->
+    <div class="flex items-center gap-3">
+      <!-- Coin Counter -->
+      <div class="bg-amber-100/90 border-4 border-[#fbbf24] px-4 py-1.5 rounded-2xl flex items-center gap-2 shadow-sm">
+        <span class="text-xl animate-bounce">🪙</span>
+        <div class="text-right">
+          <p class="text-[9px] uppercase font-bold tracking-wider text-amber-700 -mb-1">Cat Coins</p>
+          <span id="coin-count" class="text-lg font-black text-amber-600">0</span>
+        </div>
+      </div>
+
+      <!-- Reputation/Heart Health Counter -->
+      <div class="bg-rose-50/90 border-4 border-[#ff85a1] px-4 py-1.5 rounded-2xl flex items-center gap-2 shadow-sm">
+        <span class="text-xl">❤️</span>
+        <div class="text-right">
+          <p class="text-[9px] uppercase font-bold tracking-wider text-rose-700 -mb-1">Reputation</p>
+          <span id="health-count" class="text-lg font-black text-rose-600">5 / 5</span>
+        </div>
+      </div>
+
+      <!-- Audio Mute Button -->
+      <button id="btn-audio" class="p-2 bg-pink-100 hover:bg-pink-200 border-4 border-pink-400 rounded-2xl text-pink-700 transition active:scale-95 shadow">
+        <span id="audio-icon" class="text-lg">🔊</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN BOARD CONTENT -->
+  <main class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-6 my-6 flex-grow">
+    
+    <!-- LEFT PANEL: The Customers (8 cols) -->
+    <section class="lg:col-span-8 flex flex-col gap-4">
+      
+      <!-- Counter Lanes for Sushi Diners -->
+      <div class="bg-white/90 rounded-3xl border-4 border-[#e9bfa6] p-6 shadow-md flex-grow flex flex-col justify-between min-h-[420px]">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-lg font-black text-[#5c4434] flex items-center gap-2">
+              🥢 Counter Lanes <span class="text-xs font-normal text-amber-700">(Tap a lane to fling prepared sushi!)</span>
+            </h2>
+            <div class="text-xs font-bold text-[#8a705e] bg-[#fdf0e6] border-2 border-[#e9bfa6] px-3 py-1 rounded-xl">
+              Score: <span id="game-score" class="font-black text-[#ff4d6d]">0</span>
+            </div>
+          </div>
+
+          <!-- The Lanes Grid (3 Lanes) -->
+          <div id="lanes-container" class="grid grid-cols-3 gap-3">
+            <!-- Lane 0 -->
+            <div id="lane-0" class="lane-button flex flex-col items-center justify-between bg-stone-50/50 border-4 border-dashed border-[#e9bfa6]/60 rounded-3xl p-4 min-h-[280px] hover:border-[#ff4d6d]/50 hover:bg-rose-50/30 transition-all duration-300 relative cursor-pointer" onclick="serveLane(0)">
+              <!-- Cat Placeholder -->
+            </div>
+            <!-- Lane 1 -->
+            <div id="lane-1" class="lane-button flex flex-col items-center justify-between bg-stone-50/50 border-4 border-dashed border-[#e9bfa6]/60 rounded-3xl p-4 min-h-[280px] hover:border-[#ff4d6d]/50 hover:bg-rose-50/30 transition-all duration-300 relative cursor-pointer" onclick="serveLane(1)">
+              <!-- Cat Placeholder -->
+            </div>
+            <!-- Lane 2 -->
+            <div id="lane-2" class="lane-button flex flex-col items-center justify-between bg-stone-50/50 border-4 border-dashed border-[#e9bfa6]/60 rounded-3xl p-4 min-h-[280px] hover:border-[#ff4d6d]/50 hover:bg-rose-50/30 transition-all duration-300 relative cursor-pointer" onclick="serveLane(2)">
+              <!-- Cat Placeholder -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Lane conveyer track visual helper -->
+        <div class="mt-4 pt-2 border-t-4 border-[#e9bfa6]/30 flex justify-around text-xs font-bold text-[#8a705e]/70">
+          <span>🍣 Lane A</span>
+          <span>🍣 Lane B</span>
+          <span>🍣 Lane C</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: Chef Kitchen Cooking Area (4 cols) -->
+    <section class="lg:col-span-4 flex flex-col gap-4">
+      
+      <!-- Prep Board -->
+      <div class="bg-white/95 rounded-3xl border-4 border-[#e9bfa6] p-5 shadow-md flex flex-col gap-4">
+        <div>
+          <h3 class="text-sm font-black uppercase tracking-wider text-[#8a705e]">🍳 Chef Prep Table</h3>
+          <p class="text-xs text-[#a38c7d]">Combine items, then click any lane above to fling and serve!</p>
+        </div>
+
+        <!-- Cutting Board / Selection Display -->
+        <div class="bg-[#faf5f0] border-4 border-[#dfc3b2] rounded-2xl p-4 min-h-[96px] flex flex-wrap items-center justify-center gap-2 relative shadow-inner overflow-hidden">
+          <div id="current-recipe-display" class="flex gap-2 items-center">
+            <!-- Dynamically loaded elements ready to be rolled -->
+            <span class="text-xs text-[#8a705e]/60 font-medium">Board is empty! Tap ingredients below...</span>
+          </div>
+
+          <!-- Floating Roller Ribbon -->
+          <div id="roll-overlay" class="absolute inset-0 bg-[#ffe5ec] opacity-0 flex items-center justify-center pointer-events-none transition-opacity duration-200">
+            <span class="text-3xl animate-spin">🌀</span>
+          </div>
+        </div>
+
+        <!-- Ingredients Bar -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <!-- Rice -->
+          <button onclick="addIngredient('rice')" class="ingredient-btn border-4 border-[#dfc3b2] hover:border-[#8a705e] bg-white rounded-2xl p-2.5 flex flex-col items-center gap-1 transition-all active:scale-95 shadow-sm">
+            <span class="text-2xl">🍚</span>
+            <span class="text-xs font-bold">Sticky Rice</span>
+          </button>
+          <!-- Nori -->
+          <button onclick="addIngredient('nori')" class="ingredient-btn border-4 border-[#dfc3b2] hover:border-[#8a705e] bg-[#3d3d3d] text-white rounded-2xl p-2.5 flex flex-col items-center gap-1 transition-all active:scale-95 shadow-sm">
+            <span class="text-2xl">🖤</span>
+            <span class="text-xs font-bold">Nori Seaweed</span>
+          </button>
+          <!-- Salmon -->
+          <button onclick="addIngredient('salmon')" class="ingredient-btn border-4 border-[#dfc3b2] hover:border-[#ff4d6d] bg-[#ffebee] rounded-2xl p-2.5 flex flex-col items-center gap-1 transition-all active:scale-95 shadow-sm">
+            <span class="text-2xl">🍣</span>
+            <span class="text-xs font-bold">Fresh Salmon</span>
+          </button>
+          <!-- Egg -->
+          <button onclick="addIngredient('egg')" class="ingredient-btn border-4 border-[#dfc3b2] hover:border-yellow-400 bg-amber-50 rounded-2xl p-2.5 flex flex-col items-center gap-1 transition-all active:scale-95 shadow-sm">
+            <span class="text-2xl">🍳</span>
+            <span class="text-xs font-bold">Sweet Tamago</span>
+          </button>
+          <!-- Shrimp -->
+          <button onclick="addIngredient('shrimp')" class="ingredient-btn border-4 border-[#dfc3b2] hover:border-orange-400 bg-orange-50 rounded-2xl p-2.5 flex flex-col items-center gap-1 transition-all active:scale-95 shadow-sm col-span-2">
+            <span class="text-2xl">🦐</span>
+            <span class="text-xs font-bold">Plump Shrimp</span>
+          </button>
+        </div>
+
+        <!-- Action Control Buttons -->
+        <div class="grid grid-cols-2 gap-2 mt-1">
+          <button onclick="clearPrepBoard()" class="py-3 bg-stone-100 hover:bg-stone-200 text-stone-600 border-b-4 border-stone-300 font-bold rounded-xl text-xs transition active:scale-95">
+            🗑️ Clear Table
+          </button>
+          <button onclick="rollCustomSushi()" class="py-3 bg-[#ff4d6d] hover:bg-[#ff758f] text-white border-b-4 border-[#c9184a] font-extrabold rounded-xl text-xs transition active:scale-95 flex items-center justify-center gap-1">
+            🌀 Roll & Pack
+          </button>
+        </div>
+      </div>
+
+      <!-- Upgrade Store Tab -->
+      <div class="bg-white/95 rounded-3xl border-4 border-[#e9bfa6] p-5 shadow-md flex flex-col gap-3">
+        <h3 class="text-sm font-black text-[#5c4434] flex justify-between items-center">
+          <span>🛒 Diner Upgrades</span>
+          <span class="text-[10px] bg-amber-100 text-amber-800 border border-amber-300 px-1.5 py-0.2 rounded font-bold">Shop</span>
+        </h3>
+
+        <!-- Store List -->
+        <div class="flex flex-col gap-2 max-h-[160px] overflow-y-auto pr-1">
+          <!-- Upgrade 1: Catnip Sprays -->
+          <div class="bg-[#fdfcfb] border border-[#e9bfa6]/60 rounded-xl p-2 flex justify-between items-center text-xs">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">🌿</span>
+              <div>
+                <h4 class="font-bold text-[#5c4434]">Soothing Catnip</h4>
+                <p class="text-[9px] text-stone-400">+20% more cat patience</p>
+                <span id="store-catnip-lvl" class="text-[9px] text-[#ff4d6d] font-bold">Lvl 0</span>
+              </div>
+            </div>
+            <button onclick="buyUpgrade('catnip')" id="btn-up-catnip" class="px-2 py-1.5 bg-amber-400 hover:bg-amber-500 text-stone-900 font-black rounded-lg text-[10px]" data-cost="50">
+              50 🪙
+            </button>
+          </div>
+
+          <!-- Upgrade 2: Laser pointers -->
+          <div class="bg-[#fdfcfb] border border-[#e9bfa6]/60 rounded-xl p-2 flex justify-between items-center text-xs">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">🚨</span>
+              <div>
+                <h4 class="font-bold text-[#5c4434]">Laser Pointer</h4>
+                <p class="text-[9px] text-stone-400">Distract angry cats instantly</p>
+                <span id="store-laser-lvl" class="text-[9px] text-[#ff4d6d] font-bold">Lvl 0</span>
+              </div>
+            </div>
+            <button onclick="buyUpgrade('laser')" id="btn-up-laser" class="px-2 py-1.5 bg-amber-400 hover:bg-amber-500 text-stone-900 font-black rounded-lg text-[10px]" data-cost="75">
+              75 🪙
+            </button>
+          </div>
+
+          <!-- Upgrade 3: Premium Soy Glaze -->
+          <div class="bg-[#fdfcfb] border border-[#e9bfa6]/60 rounded-xl p-2 flex justify-between items-center text-xs">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">🍯</span>
+              <div>
+                <h4 class="font-bold text-[#5c4434]">Sweet Glaze</h4>
+                <p class="text-[9px] text-stone-400">+15% tip multipliers</p>
+                <span id="store-glaze-lvl" class="text-[9px] text-[#ff4d6d] font-bold">Lvl 1</span>
+              </div>
+            </div>
+            <button onclick="buyUpgrade('glaze')" id="btn-up-glaze" class="px-2 py-1.5 bg-amber-400 hover:bg-amber-500 text-stone-900 font-black rounded-lg text-[10px]" data-cost="100">
+              100 🪙
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- POPUP IN-GAME DIALOGS & INTRO -->
+  <div id="toast-holder" class="fixed bottom-4 right-4 flex flex-col gap-2 z-50 max-w-sm pointer-events-none"></div>
+
+  <!-- Start Menu Modal -->
+  <div id="welcome-modal" class="fixed inset-0 bg-stone-900/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl border-8 border-[#e9bfa6] max-w-md w-full p-6 text-center shadow-2xl relative animate-bobble">
+      <div class="text-5xl mb-3 animate-bounce">🍣🐈❤️</div>
+      <h2 class="text-2xl font-black text-[#ff4d6d] mb-2">Welcome to Neko Sushi Diner!</h2>
+      <p class="text-sm text-[#8a705e] mb-4">
+        Impatient and hangry cats are gathering at your diner lanes! Roll and serve premium customized sushi fast before they tip over the soy sauce and leave angry!
+      </p>
+
+      <div class="text-left bg-[#fdfaf7] rounded-2xl p-4 border-2 border-[#e9bfa6]/50 mb-4 text-xs flex flex-col gap-2 text-[#5c4434]">
+        <p><strong>🎯 Kitchen Playbook:</strong></p>
+        <p>1. Check the <strong>Sushi Order bubbles</strong> above the cats in Lane A, B, and C.</p>
+        <p>2. Tap ingredients (e.g. 🍚 + 🍣) to add them to your prep board.</p>
+        <p>3. Tap <strong>Roll & Pack</strong> to roll your ingredients into sushi.</p>
+        <p>4. Tap the **matching Lane** above to shoot the sushi straight into their tummies!</p>
+        <p>5. Buy upgrades in the shop to help you survive the rush!</p>
+      </div>
+
+      <button id="btn-start" class="w-full py-4 bg-[#ff4d6d] hover:bg-[#ff758f] text-white font-extrabold text-lg rounded-2xl border-b-6 border-[#c9184a] active:border-b-2 hover:scale-105 transform transition duration-150 shadow-md">
+        Start Cooking! 🥢🌸
+      </button>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="gameover-modal" class="fixed inset-0 bg-stone-900/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl border-8 border-rose-300 max-w-md w-full p-6 text-center shadow-2xl relative">
+      <div class="text-5xl mb-3">😿💔</div>
+      <h2 class="text-3xl font-black text-rose-600 mb-1">Diner Closed!</h2>
+      <p class="text-sm text-stone-500 mb-4">Too many cats went home hungry and your reputation collapsed.</p>
+
+      <div class="bg-rose-50 rounded-2xl p-4 border-2 border-rose-100 mb-4">
+        <div class="text-stone-600 text-xs">Total Score Reached:</div>
+        <div id="end-score" class="text-3xl font-black text-[#ff4d6d]">0</div>
+        <div class="text-stone-600 text-xs mt-2">Coins Earned:</div>
+        <div id="end-coins" class="text-xl font-black text-amber-500">0 🪙</div>
+      </div>
+
+      <button onclick="restartGame()" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white font-black text-lg rounded-2xl border-b-6 border-emerald-700 active:border-b-2 transition duration-150 shadow-lg">
+        Try Again 🍣🐱
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer Info -->
+  <footer class="text-center text-xs text-[#8a705e]/60 mt-4 pb-2">
+    Neko Sushi Diner • Full Retro Arcade Edition • Optimized for fast hosting on Vercel • © 2026
+  </footer>
+
+  <script>
+    // --- APP & GAME STATE ---
+    const state = {
+      coins: 0,
+      score: 0,
+      health: 5,
+      maxHealth: 5,
+      prepBoard: [], // current unfinished ingredient list
+      rolledSushi: null, // holds ready rolled sushi type
+      lanes: [null, null, null], // holds customer objects
+      audio: true,
+      audioCtx: null,
+      difficultyFactor: 1.0,
+      spawnTimer: 0,
+      spawnRate: 6.0, // seconds between spawns
+      upgrades: {
+        catnip: 0,
+        laser: 0,
+        glaze: 1
+      }
+    };
+
+    // Recipe guide cataloging correct rolling combinations
+    const RECIPES = {
+      "Salmon Maki": { ingredients: ["rice", "nori", "salmon"], emoji: "🍣" },
+      "Tamago Nigiri": { ingredients: ["rice", "egg"], emoji: "🍳" },
+      "Shrimp Nigiri": { ingredients: ["rice", "shrimp"], emoji: "🍤" },
+      "Sushi Roll Special": { ingredients: ["rice", "nori", "salmon", "egg"], emoji: "🍱" },
+      "Shrimp Tempura Roll": { ingredients: ["rice", "nori", "shrimp"], emoji: "🍥" }
+    };
+
+    const ingredientEmojis = {
+      rice: "🍚",
+      nori: "🖤",
+      salmon: "🍣",
+      egg: "🍳",
+      shrimp: "🦐"
+    };
+
+    // Silly cat species profile dictionary
+    const CAT_PROFILES = [
+      { name: "Sir Meows-a-lot", color: "#e9ecef", noseColor: "#ffccd5", faceType: "royal", speed: 0.9 },
+      { name: "Grumpy Loaf", color: "#e09f67", noseColor: "#6c584c", faceType: "grump", speed: 1.2 },
+      { name: "Derp Face", color: "#3d3d3d", noseColor: "#f8ad9d", faceType: "derp", speed: 1.5 },
+      { name: "Marshmallow Puff", color: "#ffffff", noseColor: "#ffb3c1", faceType: "sleepy", speed: 0.8 },
+      { name: "Vamp Kitty", color: "#2b2d42", noseColor: "#ef233c", faceType: "goth", speed: 1.4 }
+    ];
+
+    const catQuotes = [
+      "Where is my salmon feast?!",
+      "Hurry up human, my tail is twitching!",
+      "I expect high culinary standards.",
+      "Are you hand-rolling those with love?",
+      "Meow! Fast fast fast!",
+      "If this is late, I will scratch the couch!"
+    ];
+
+    // --- PROCEDURAL SYNTH SOUNDS (Web Audio API) ---
+    function initSynth() {
+      if (!state.audioCtx) {
+        state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playSound(type) {
+      if (!state.audio || !state.audioCtx) return;
+      const ctx = state.audioCtx;
+      if (ctx.state === 'suspended') {
+        ctx.resume();
+      }
+      const now = ctx.currentTime;
+
+      if (type === 'meow_happy') {
+        // High quality cute pitch swept cat meow
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(440, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.1);
+        osc.frequency.exponentialRampToValueAtTime(750, now + 0.25);
+
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } else if (type === 'meow_angry') {
+        // Low, raspy angry meow
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        
+        osc.frequency.setValueAtTime(300, now);
+        osc.frequency.linearRampToValueAtTime(180, now + 0.3);
+
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.linearRampToValueAtTime(0.01, now + 0.35);
+
+        osc.start(now);
+        osc.stop(now + 0.35);
+      } else if (type === 'hiss') {
+        // White noise burst for cat hissing
+        const bufferSize = ctx.sampleRate * 0.4;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(8000, now);
+        filter.frequency.exponentialRampToValueAtTime(1000, now + 0.4);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now);
+      } else if (type === 'roll') {
+        // Friction swish rolling sound
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.frequency.setValueAtTime(150, now);
+        osc.frequency.exponentialRampToValueAtTime(400, now + 0.25);
+
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } else if (type === 'coin') {
+        // High register coin chime
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.frequency.setValueAtTime(987.77, now); // B5
+        osc.frequency.setValueAtTime(1318.51, now + 0.08); // E6
+
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } else if (type === 'laser') {
+        // Laser sci-fi beep
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.frequency.setValueAtTime(1500, now);
+        osc.frequency.exponentialRampToValueAtTime(150, now + 0.15);
+
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.linearRampToValueAtTime(0.001, now + 0.15);
+
+        osc.start(now);
+        osc.stop(now + 0.15);
+      }
+    }
+
+    // --- GRAPHICAL CUSTOM SVG GENERATORS ---
+    function makeCatSVG(profile, feeling = "happy") {
+      let mouthPath = "M 44 58 Q 50 63 56 58"; // Cute default smile
+      let eyeDraw = `
+        <circle cx="34" cy="46" r="4.5" fill="#3d3d3d" />
+        <circle cx="66" cy="46" r="4.5" fill="#3d3d3d" />
+        <circle cx="32.5" cy="44.5" r="1.5" fill="#ffffff" />
+        <circle cx="64.5" cy="44.5" r="1.5" fill="#ffffff" />
+      `;
+
+      if (feeling === "impatient") {
+        mouthPath = "M 44 59 Q 50 56 56 59"; // Flat bored line
+        eyeDraw = `
+          <ellipse cx="34" cy="46" rx="4.5" ry="2.5" fill="#3d3d3d" />
+          <ellipse cx="66" cy="46" rx="4.5" ry="2.5" fill="#3d3d3d" />
+          <line x1="28" y1="39" x2="40" y2="42" stroke="#3d3d3d" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="72" y1="39" x2="60" y2="42" stroke="#3d3d3d" stroke-width="2.5" stroke-linecap="round" />
+        `;
+      } else if (feeling === "angry") {
+        mouthPath = "M 42 60 L 50 54 L 58 60"; // V mouth
+        eyeDraw = `
+          <polygon points="30,42 40,50 32,50" fill="#e63946" />
+          <polygon points="70,42 60,50 68,50" fill="#e63946" />
+          <line x1="26" y1="38" x2="38" y2="44" stroke="#e63946" stroke-width="3" />
+          <line x1="74" y1="38" x2="62" y2="44" stroke="#e63946" stroke-width="3" />
+        `;
+      }
+
+      return `
+        <div class="relative w-28 h-28 flex items-center justify-center select-none">
+          <svg class="w-full h-full" viewBox="0 0 100 100">
+            <!-- Tail -->
+            <path d="M 12 75 C 5 65 2 40 18 35" fill="none" stroke="${profile.color}" stroke-width="12" stroke-linecap="round" class="animate-tail" />
+            <!-- Feet base -->
+            <ellipse cx="50" cy="85" rx="35" ry="10" fill="rgba(0,0,0,0.08)" />
+            <!-- Back ears -->
+            <polygon points="18,34 10,12 36,25" fill="${profile.color}" />
+            <polygon points="18,34 16,18 30,25" fill="#ffa6c9" />
+            
+            <polygon points="82,34 90,12 64,25" fill="${profile.color}" />
+            <polygon points="82,34 84,18 70,25" fill="#ffa6c9" />
+
+            <!-- Chubby Cat Body & Head -->
+            <rect x="18" y="24" width="64" height="60" rx="30" fill="${profile.color}" />
+
+            <!-- Face features -->
+            <!-- Blush -->
+            <circle cx="28" cy="54" r="5" fill="#ffa6c9" opacity="0.6" />
+            <circle cx="72" cy="54" r="5" fill="#ffa6c9" opacity="0.6" />
+
+            <!-- Dynamic Eyes -->
+            ${eyeDraw}
+
+            <!-- Nose & Mouth -->
+            <polygon points="46,51 54,51 50,56" fill="${profile.noseColor}" />
+            <path d="${mouthPath}" stroke="#3d3d3d" stroke-width="2.5" stroke-linecap="round" fill="none" />
+
+            <!-- Whiskers -->
+            <line x1="12" y1="52" x2="24" y2="54" stroke="#3d3d3d" stroke-width="2" />
+            <line x1="10" y1="59" x2="22" y2="59" stroke="#3d3d3d" stroke-width="2" />
+
+            <line x1="88" y1="52" x2="76" y2="54" stroke="#3d3d3d" stroke-width="2" />
+            <line x1="90" y1="59" x2="78" y2="59" stroke="#3d3d3d" stroke-width="2" />
+          </svg>
+        </div>
+      `;
+    }
+
+    // --- GAMEPLAY MECHANICS ---
+
+    // Create a new randomized cat customer
+    function createCatCustomer() {
+      const profile = CAT_PROFILES[Math.floor(Math.random() * CAT_PROFILES.length)];
+      
+      // Get a random recipe order
+      const recipeNames = Object.keys(RECIPES);
+      const chosenRecipeName = recipeNames[Math.floor(Math.random() * recipeNames.length)];
+      const recipeObj = RECIPES[chosenRecipeName];
+
+      // Total patience decreases as difficulty increases, but catnip level increases it
+      const basePatience = 18 + Math.random() * 12;
+      const difficultyModifier = Math.min(2.5, 1 + (state.score * 0.04));
+      const catnipBonus = 1 + (state.upgrades.catnip * 0.2); // +20% patience per catnip upgrade
+      const finalMaxPatience = (basePatience / difficultyModifier) * catnipBonus;
+
+      return {
+        profile: profile,
+        orderName: chosenRecipeName,
+        orderEmoji: recipeObj.emoji,
+        orderIngredients: recipeObj.ingredients,
+        patience: finalMaxPatience,
+        maxPatience: finalMaxPatience,
+        quote: catQuotes[Math.floor(Math.random() * catQuotes.length)],
+        isDistracted: false
+      };
+    }
+
+    // Add ingredient to Chef prep board
+    function addIngredient(ingredientName) {
+      if (state.prepBoard.length >= 5) {
+        showNotification("Cooking counter full! Roll your sushi now.");
+        return;
+      }
+      initSynth();
+      state.prepBoard.push(ingredientName);
+      playSound('laser');
+      updateCookingBoardUI();
+    }
+
+    // Clears ingredients currently on board
+    function clearPrepBoard() {
+      state.prepBoard = [];
+      state.rolledSushi = null;
+      updateCookingBoardUI();
+    }
+
+    // Convert ingredients list into rolled maki/nigiri product
+    function rollCustomSushi() {
+      if (state.prepBoard.length === 0) {
+        showNotification("Nothing on the board to roll!");
+        return;
+      }
+
+      initSynth();
+      const prepList = [...state.prepBoard].sort();
+      let matchedSushi = null;
+
+      // Find if recipe exists
+      for (const [recipeName, data] of Object.entries(RECIPES)) {
+        const checkList = [...data.ingredients].sort();
+        if (JSON.stringify(prepList) === JSON.stringify(checkList)) {
+          matchedSushi = {
+            name: recipeName,
+            emoji: data.emoji
+          };
+          break;
+        }
+      }
+
+      // Sizzle sound effect
+      playSound('roll');
+
+      // Play animation overlay
+      const overlay = document.getElementById("roll-overlay");
+      overlay.style.opacity = "1";
+      setTimeout(() => {
+        overlay.style.opacity = "0";
+      }, 400);
+
+      if (matchedSushi) {
+        state.rolledSushi = matchedSushi;
+        state.prepBoard = []; // clear ingredients as they are successfully rolled
+        showNotification(`Successfully rolled ${matchedSushi.emoji} ${matchedSushi.name}! Tap any lane above to fling!`);
+      } else {
+        // Unidentified failed roll "Mystery Mush"
+        state.rolledSushi = {
+          name: "Mystery Mush",
+          emoji: "🤢"
+        };
+        state.prepBoard = [];
+        showNotification("Oops! That combination made a sloppy paste of mystery food!");
+      }
+      updateCookingBoardUI();
+    }
+
+    // Fling / Serve sushi to a chosen lane
+    function serveLane(laneIdx) {
+      initSynth();
+      const cat = state.lanes[laneIdx];
+      
+      if (!cat) {
+        showNotification("There is no cat sitting in this lane!");
+        return;
+      }
+
+      if (!state.rolledSushi) {
+        showNotification("You have no ready sushi! Assemble ingredients and click Roll & Pack first.");
+        return;
+      }
+
+      const delivered = state.rolledSushi;
+      state.rolledSushi = null; // empty hands
+
+      // Double check match
+      if (delivered.name === cat.orderName) {
+        // Perfect Match!
+        const scoreGain = Math.floor(10 * state.difficultyFactor);
+        const tipMulti = 1 + (state.upgrades.glaze * 0.15); // +15% coin gains per sweet glaze level
+        const coinGain = Math.floor(15 * tipMulti);
+
+        state.score += scoreGain;
+        state.coins += coinGain;
+
+        playSound('coin');
+        playSound('meow_happy');
+
+        // Render success floating particle
+        const laneBox = document.getElementById(`lane-${laneIdx}`);
+        spawnVisualSplash(laneBox, `✨ DELICIOUS! +${coinGain} 🪙`, "text-[#ff4d6d]");
+
+        state.lanes[laneIdx] = null; // seat is now vacant & happy
+        showNotification(`Satis-fed ${cat.profile.name}! Outstanding job Chef.`);
+      } else {
+        // Wrong serve
+        playSound('hiss');
+        playSound('meow_angry');
+        
+        // Distracted by toy mechanic fallback if unlocked
+        if (state.upgrades.laser > 0 && !cat.isDistracted) {
+          cat.isDistracted = true;
+          cat.patience = Math.min(cat.maxPatience, cat.patience + (cat.maxPatience * 0.5));
+          showNotification(`Oops! Wrong sushi, but you distracted the kitty with a Red Laser Pointer! Patience restored.`);
+        } else {
+          // Normal error penalizes patience severely
+          cat.patience = Math.max(0, cat.patience - (cat.maxPatience * 0.4));
+          const laneBox = document.getElementById(`lane-${laneIdx}`);
+          spawnVisualSplash(laneBox, `😿 HISSS! Bad Order!`, "text-red-500 font-black");
+          showNotification(`${cat.profile.name} hissed at your raw ${delivered.emoji}!`);
+        }
+      }
+
+      clearPrepBoard();
+      updateUI();
+    }
+
+    // Dynamic floating text creators
+    function spawnVisualSplash(element, text, colorClass) {
+      const rect = element.getBoundingClientRect();
+      const popup = document.createElement("div");
+      popup.className = `fixed font-black text-sm z-50 pointer-events-none transform -translate-y-6 animate-bounce ${colorClass}`;
+      popup.innerText = text;
+      popup.style.left = `${rect.left + rect.width / 2 - 20}px`;
+      popup.style.top = `${rect.top + 40}px`;
+      document.body.appendChild(popup);
+      
+      setTimeout(() => popup.remove(), 1200);
+    }
+
+    // Upgrade purchases inside the shop
+    function buyUpgrade(type) {
+      initSynth();
+      if (type === 'catnip') {
+        const cost = Math.floor(50 * Math.pow(1.6, state.upgrades.catnip));
+        if (state.coins >= cost) {
+          state.coins -= cost;
+          state.upgrades.catnip++;
+          playSound('coin');
+          showNotification("Herb spray purchased! All cats now arrive with higher chill levels.");
+        } else {
+          showNotification("Not enough Cat Coins!");
+        }
+      } else if (type === 'laser') {
+        const cost = Math.floor(75 * Math.pow(1.8, state.upgrades.laser));
+        if (state.coins >= cost) {
+          state.coins -= cost;
+          state.upgrades.laser++;
+          playSound('coin');
+          showNotification("Automated Red Laser point added. First wrong serve per cat won't break patience!");
+        } else {
+          showNotification("Not enough Cat Coins!");
+        }
+      } else if (type === 'glaze') {
+        const cost = Math.floor(100 * Math.pow(1.5, state.upgrades.glaze));
+        if (state.coins >= cost) {
+          state.coins -= cost;
+          state.upgrades.glaze++;
+          playSound('coin');
+          showNotification("Gourmet sweet soy sauce added! Every client leaves higher tips.");
+        } else {
+          showNotification("Not enough Cat Coins!");
+        }
+      }
+      updateUI();
+    }
+
+    // Create toast messages
+    function showNotification(message) {
+      const container = document.getElementById("toast-holder");
+      const toast = document.createElement("div");
+      toast.className = "bg-[#4a3525] text-[#fceade] border-2 border-[#e9bfa6] px-4 py-2 rounded-2xl shadow-xl text-xs font-bold animate-pop flex items-center gap-2 pointer-events-auto";
+      toast.innerHTML = `<span>🐈</span> <span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(15px)';
+        toast.style.transition = 'all 0.5s ease-out';
+        setTimeout(() => toast.remove(), 500);
+      }, 3500);
+    }
+
+    // Audio Switch Toggle
+    document.getElementById("btn-audio").addEventListener("click", () => {
+      state.audio = !state.audio;
+      const icon = document.getElementById("audio-icon");
+      if (state.audio) {
+        icon.innerText = "🔊";
+        initSynth();
+        showNotification("Meow synthesizers activated!");
+      } else {
+        icon.innerText = "🔇";
+        showNotification("Audio muted.");
+      }
+    });
+
+    // Start-up triggers
+    document.getElementById("btn-start").addEventListener("click", () => {
+      document.getElementById("welcome-modal").classList.add("hidden");
+      initSynth();
+      startGame();
+    });
+
+    // --- GAME LOOPS & RENDERING ---
+
+    let gameActive = false;
+    let lastTime = Date.now();
+
+    function startGame() {
+      state.score = 0;
+      state.coins = 20; // starter budget
+      state.health = 5;
+      state.lanes = [null, null, null];
+      state.prepBoard = [];
+      state.rolledSushi = null;
+      state.difficultyFactor = 1.0;
+      
+      // Spawn two starting guests
+      spawnNewCatInRandomLane();
+      spawnNewCatInRandomLane();
+
+      gameActive = true;
+      lastTime = Date.now();
+      updateUI();
+      requestAnimationFrame(runFrameLoop);
+    }
+
+    function restartGame() {
+      document.getElementById("gameover-modal").classList.add("hidden");
+      document.getElementById("gameover-modal").classList.remove("flex");
+      startGame();
+    }
+
+    function triggerGameOver() {
+      gameActive = false;
+      playSound('hiss');
+      document.getElementById("end-score").innerText = state.score;
+      document.getElementById("end-coins").innerText = state.coins;
+      document.getElementById("gameover-modal").classList.remove("hidden");
+      document.getElementById("gameover-modal").classList.add("flex");
+    }
+
+    function runFrameLoop() {
+      if (!gameActive) return;
+
+      const now = Date.now();
+      const dt = (now - lastTime) / 1000;
+      lastTime = now;
+
+      // Handle spawning schedule timers
+      state.spawnTimer += dt;
+      // Spawn speed slightly accelerates over time
+      const finalSpawnRate = Math.max(2.8, state.spawnRate - (state.score * 0.15));
+      if (state.spawnTimer >= finalSpawnRate) {
+        state.spawnTimer = 0;
+        spawnNewCatInRandomLane();
+      }
+
+      // Tick down patience for currently active customer cats
+      state.lanes.forEach((cat, idx) => {
+        if (cat) {
+          cat.patience -= dt;
+
+          // Check if patience has expired completely
+          if (cat.patience <= 0) {
+            playSound('hiss');
+            playSound('meow_angry');
+            state.health--; // lose reputation point
+
+            const laneBox = document.getElementById(`lane-${idx}`);
+            spawnVisualSplash(laneBox, "😿 STOCKED OUT!", "text-red-600 font-extrabold");
+
+            state.lanes[idx] = null; // leaves empty-handed
+            showNotification(`Oh no! One of your customers stormed out of Lane ${idx === 0 ? 'A' : idx === 1 ? 'B' : 'C'}!`);
+
+            if (state.health <= 0) {
+              triggerGameOver();
+            }
+            updateUI();
+          }
+        }
+      });
+
+      // Update smooth visual patience progress bar UI directly in DOM without heavy re-renders
+      updateRealtimeProgressBars();
+
+      requestAnimationFrame(runFrameLoop);
+    }
+
+    function spawnNewCatInRandomLane() {
+      // Pick empty lane spaces
+      const emptyIndices = [];
+      state.lanes.forEach((lane, idx) => {
+        if (!lane) emptyIndices.push(idx);
+      });
+
+      if (emptyIndices.length > 0) {
+        const targetIdx = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+        state.lanes[targetIdx] = createCatCustomer();
+        playSound('meow_happy');
+        updateUI();
+      }
+    }
+
+    // --- RENDER BINDER TRIGGERS ---
+
+    function updateUI() {
+      // Coins, score and reputation health
+      document.getElementById("coin-count").innerText = state.coins;
+      document.getElementById("health-count").innerText = `${state.health} / ${state.maxHealth}`;
+      document.getElementById("game-score").innerText = state.score;
+
+      // Render Lanes cats & ordering templates
+      state.lanes.forEach((cat, idx) => {
+        const laneElement = document.getElementById(`lane-${idx}`);
+        
+        if (cat) {
+          // Determine cat patience mood
+          const patienceRatio = cat.patience / cat.maxPatience;
+          let mood = "happy";
+          let moodColorClass = "border-emerald-400 text-emerald-700 bg-emerald-50";
+
+          if (patienceRatio < 0.35) {
+            mood = "angry";
+            moodColorClass = "border-rose-400 text-rose-700 bg-rose-50 animate-shake";
+          } else if (patienceRatio < 0.7) {
+            mood = "impatient";
+            moodColorClass = "border-amber-400 text-amber-700 bg-amber-50";
+          }
+
+          laneElement.innerHTML = `
+            <!-- Client bubble -->
+            <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 ${moodColorClass} border-2 px-3 py-1.5 rounded-2xl flex items-center gap-1 shadow-md text-[11px] font-black z-10 w-[95%] justify-center whitespace-nowrap">
+              <span>Order:</span>
+              <span class="text-lg">${cat.orderEmoji}</span>
+              <span class="truncate">${cat.orderName}</span>
+            </div>
+
+            <!-- Cat Graphic container -->
+            <div class="mt-4 flex flex-col items-center">
+              ${makeCatSVG(cat.profile, mood)}
+              <span class="text-[10px] font-extrabold text-[#5c4434] mt-1">${cat.profile.name}</span>
+            </div>
+
+            <!-- Patience progress bar -->
+            <div class="w-full bg-stone-200 h-3 rounded-full overflow-hidden relative border border-stone-300 shadow-inner mt-2">
+              <div id="patience-fill-${idx}" class="h-full bg-gradient-to-r from-emerald-400 to-emerald-500 rounded-full transition-all duration-75" style="width: 100%"></div>
+            </div>
+
+            <!-- Funny quote text display -->
+            <div class="text-[9px] text-center text-[#8a705e]/80 font-medium px-1 mt-1 truncate w-full">
+              "${cat.quote}"
+            </div>
+          `;
+          laneElement.classList.add("border-[#ff85a1]");
+          laneElement.classList.remove("border-[#e9bfa6]/60");
+        } else {
+          // Vacant state
+          laneElement.innerHTML = `
+            <div class="flex flex-col items-center justify-center my-auto">
+              <span class="text-3xl text-[#e9bfa6]/50">🛋️</span>
+              <span class="text-xs font-bold text-[#e9bfa6]/60 mt-1">Empty Seat</span>
+            </div>
+          `;
+          laneElement.classList.remove("border-[#ff85a1]");
+          laneElement.classList.add("border-[#e9bfa6]/60");
+        }
+      });
+
+      // Update shop level meters & prices dynamically
+      const catnipCost = Math.floor(50 * Math.pow(1.6, state.upgrades.catnip));
+      document.getElementById("store-catnip-lvl").innerText = `Lvl ${state.upgrades.catnip}`;
+      document.getElementById("btn-up-catnip").innerText = `${catnipCost} 🪙`;
+
+      const laserCost = Math.floor(75 * Math.pow(1.8, state.upgrades.laser));
+      document.getElementById("store-laser-lvl").innerText = `Lvl ${state.upgrades.laser}`;
+      document.getElementById("btn-up-laser").innerText = `${laserCost} 🪙`;
+
+      const glazeCost = Math.floor(100 * Math.pow(1.5, state.upgrades.glaze));
+      document.getElementById("store-glaze-lvl").innerText = `Lvl ${state.upgrades.glaze}`;
+      document.getElementById("btn-up-glaze").innerText = `${glazeCost} 🪙`;
+
+      updateCookingBoardUI();
+    }
+
+    function updateRealtimeProgressBars() {
+      state.lanes.forEach((cat, idx) => {
+        if (cat) {
+          const bar = document.getElementById(`patience-fill-${idx}`);
+          if (bar) {
+            const pct = Math.max(0, (cat.patience / cat.maxPatience) * 100);
+            bar.style.width = `${pct}%`;
+
+            // Dynamic color shift as meter drops
+            if (pct < 35) {
+              bar.className = "h-full bg-gradient-to-r from-red-400 to-rose-500 rounded-full";
+            } else if (pct < 70) {
+              bar.className = "h-full bg-gradient-to-r from-amber-400 to-yellow-400 rounded-full";
+            } else {
+              bar.className = "h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full";
+            }
+          }
+        }
+      });
+    }
+
+    function updateCookingBoardUI() {
+      const display = document.getElementById("current-recipe-display");
+
+      if (state.rolledSushi) {
+        // Display packed rolled product ready for shipment
+        display.innerHTML = `
+          <div class="flex flex-col items-center animate-bounce">
+            <span class="text-4xl">${state.rolledSushi.emoji}</span>
+            <span class="text-xs font-extrabold text-[#ff4d6d] bg-rose-50 border border-rose-300 px-2 py-0.5 rounded-full mt-1">Ready: ${state.rolledSushi.name}</span>
+          </div>
+        `;
+      } else if (state.prepBoard.length > 0) {
+        // Render raw ingredient queue on board
+        let listHtml = "";
+        state.prepBoard.forEach(item => {
+          listHtml += `
+            <div class="flex flex-col items-center bg-white border-2 border-[#dfc3b2] p-1.5 rounded-xl text-center shadow-sm">
+              <span class="text-xl">${ingredientEmojis[item]}</span>
+              <span class="text-[9px] font-bold text-stone-500 capitalize">${item}</span>
+            </div>
+          `;
+        });
+        display.innerHTML = listHtml;
+      } else {
+        display.innerHTML = `
+          <span class="text-xs text-[#8a705e]/60 font-medium">Board is empty! Tap ingredients below...</span>
+        `;
+      }
+    }
+
+    // --- SETUP ENGINE AT READY ---
+    window.onload = function() {
+      // Setup elements
+      updateUI();
+    };
+  </script>
+</body>
+</html>
